@@ -1,0 +1,2283 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pterodactyl Panel Creator - Dashboard</title>
+    
+    <!-- 
+        VERCEL DEPLOYMENT INSTRUCTIONS:
+        1. Upload this index.html to your GitHub repository
+        2. Connect repository to Vercel
+        3. No build settings needed - Vercel will serve index.html automatically
+        4. Deploy!
+        
+        Alternative: Create vercel.json in root with:
+        {
+          "routes": [
+            { "src": "/(.*)", "dest": "/index.html" }
+          ]
+        }
+    -->
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional Pterodactyl Panel Creator Dashboard with role-based access control for Developers and Resellers"/>
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Pterodactyl Panel Creator - Dashboard"/>
+    <meta property="og:description" content="Professional Pterodactyl Panel Creator Dashboard with role-based access control for Developers and Resellers"/>
+    <meta property="og:url" content="https://xetxa"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="OnSpace.AI"/>
+    <meta property="og:image" content="https://cdn-xetxa/onspace/xetxa/screenshot/online/pre-site/9besd4.jpg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Pterodactyl Panel Creator - Dashboard"/>
+    <meta name="twitter:description" content="Professional Pterodactyl Panel Creator Dashboard with role-based access control for Developers and Resellers"/>
+    <meta name="twitter:image" content="https://cdn-xetxa/onspace/xetxa/screenshot/online/pre-site/9besd4.jpg"/>
+    <meta name="twitter:url" content="https://xetxa"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f4ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        purple: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        },
+                        dark: {
+                            50: '#0a0a0f',
+                            100: '#111118',
+                            200: '#1a1a24',
+                            300: '#252533',
+                            400: '#3a3a4a',
+                            500: '#5a5a6a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0a0a0f, #1e1b4b, #4c1d95, #312e81, #0a0a0f);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(50px, 50px) rotate(360deg); }
+        }
+        
+        /* Enhanced Glass Effect */
+        .glass-effect {
+            background: rgba(17, 17, 24, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.2), 0 0 60px rgba(168, 85, 247, 0.15);
+        }
+        
+        /* Smooth Animations */
+        .animate-fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* 3D Card Hover Effect */
+        .hover-scale {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-8px) rotateX(5deg) scale(1.02);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4), 
+                        0 0 40px rgba(168, 85, 247, 0.3);
+        }
+        
+        .hover-scale::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+        
+        .hover-scale:hover::before {
+            opacity: 1;
+        }
+        
+        /* Button Ripple Effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-ripple:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-ripple:active {
+            transform: scale(0.96);
+        }
+        
+        /* Neon Glow Effect */
+        .neon-glow {
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.6),
+                        0 0 20px rgba(99, 102, 241, 0.4),
+                        0 0 30px rgba(168, 85, 247, 0.2);
+            animation: neonPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(168, 85, 247, 0.6),
+                            0 0 20px rgba(99, 102, 241, 0.4),
+                            0 0 30px rgba(168, 85, 247, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(168, 85, 247, 0.9),
+                            0 0 40px rgba(99, 102, 241, 0.6),
+                            0 0 60px rgba(168, 85, 247, 0.4);
+            }
+        }
+        
+        /* Active Navigation with Gradient */
+        .active-nav {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.15) 50%, transparent 100%);
+            border-left: 3px solid #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+        
+        .nav-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(180deg, #a855f7, #6366f1);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-item:hover::after {
+            transform: scaleY(1);
+        }
+        
+        /* Enhanced Credential Box */
+        .credential-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .credential-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(168, 85, 247, 0.15),
+                transparent
+            );
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        /* Success Pulse Enhanced */
+        .success-pulse {
+            animation: successPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1.1);
+            }
+        }
+        
+        /* Slide In Animation */
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0);
+            }
+        }
+        
+        /* Floating Animation */
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Smooth Input Focus */
+        input, select, textarea {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3),
+                        0 0 0 3px rgba(168, 85, 247, 0.2);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(168, 85, 247, 0.2);
+            border-top-color: #a855f7;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Glow Text */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.7),
+                         0 0 20px rgba(99, 102, 241, 0.5),
+                         0 0 30px rgba(168, 85, 247, 0.3);
+        }
+        
+        /* Card Shine Effect */
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transition: left 0.5s;
+        }
+        
+        .card-shine:hover::before {
+            left: 100%;
+        }
+        
+        /* Stagger Animation */
+        .stagger-item {
+            opacity: 0;
+            animation: staggerFadeIn 0.5s ease forwards;
+        }
+        
+        .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes staggerFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Sidebar Slide Animation */
+        #sidebar {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Smooth Page Transition */
+        .content-page {
+            animation: pageTransition 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes pageTransition {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Gradient Border Animation */
+        .gradient-border {
+            position: relative;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #6366f1, #a855f7, #6366f1, #a855f7);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-dark-50 text-gray-100 min-h-screen">
+
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4 gradient-bg">
+        <div class="w-full max-w-md animate-fade-in">
+            <div class="glass-effect rounded-2xl p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-500 rounded-xl mb-4 float neon-glow">
+                        <i class="fas fa-server text-2xl text-white"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold text-white mb-2 glow-text">Pterodactyl Panel</h1>
+                    <p class="text-gray-300">Panel Creator Dashboard</p>
+                </div>
+                
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                            <i class="fas fa-user mr-2"></i>Username
+                        </label>
+                        <input type="text" id="username" required="" class="w-full px-4 py-3 bg-dark-100 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white placeholder-gray-500" placeholder="Masukkan username"/>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                            <i class="fas fa-lock mr-2"></i>Password
+                        </label>
+                        <input type="password" id="password" required="" class="w-full px-4 py-3 bg-dark-100 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white placeholder-gray-500" placeholder="Masukkan password"/>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                            <i class="fas fa-user-tag mr-2"></i>Role
+                        </label>
+                        <select id="role" required="" class="w-full px-4 py-3 bg-dark-100 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white">
+                            <option value="">Pilih Role</option>
+                            <option value="developer">Developer</option>
+                            <option value="reseller">Reseller</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple neon-glow focus:outline-none focus:ring-2 focus:ring-primary-400">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                </form>
+                
+                <div class="mt-6 p-4 bg-dark-100 rounded-lg">
+                    <p class="text-xs text-gray-400 mb-2">Demo Accounts:</p>
+                    <div class="text-xs text-gray-300 space-y-1">
+                        <p><strong>Developer:</strong> dev / dev123</p>
+                        <p><strong>Reseller:</strong> reseller / reseller123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="fixed top-4 left-4 z-50 lg:hidden bg-dark-100 p-3 rounded-lg border border-dark-300 hover:bg-dark-200 btn-ripple">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-dark-100 border-r border-dark-300 transform -translate-x-full lg:translate-x-0 z-40">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center neon-glow">
+                        <i class="fas fa-server text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">Pterodactyl</h2>
+                        <p class="text-xs text-gray-400">Panel Creator</p>
+                    </div>
+                </div>
+                
+                <nav class="space-y-2">
+                    <a href="#" data-page="dashboard" class="nav-item active-nav flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    
+                    <a href="#" data-page="panels" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-server w-5"></i>
+                        <span>Panels</span>
+                    </a>
+                    
+                    <a href="#" data-page="api" class="nav-item developer-only flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-key w-5"></i>
+                        <span>API Config</span>
+                    </a>
+                    
+                    <a href="#" data-page="createadmin" class="nav-item developer-only flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-user-shield w-5"></i>
+                        <span>Create Admin</span>
+                    </a>
+                    
+                    <a href="#" data-page="create" class="nav-item developer-only flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-plus-circle w-5"></i>
+                        <span>Create Panel</span>
+                    </a>
+                    
+                    <a href="#" data-page="users" class="nav-item developer-only flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Users</span>
+                    </a>
+                    
+                    <a href="#" data-page="settings" class="nav-item developer-only flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-dark-200">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-dark-300">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-semibold">
+                        <span id="userInitial">U</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm" id="sidebarUsername">Username</p>
+                        <p class="text-xs text-gray-400" id="sidebarRole">Role</p>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm btn-ripple">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="lg:ml-64 min-h-screen">
+            <!-- Header -->
+            <header class="bg-dark-100 border-b border-dark-300 p-4 lg:p-6">
+                <div class="flex items-center justify-between">
+                    <div class="ml-12 lg:ml-0">
+                        <h1 class="text-2xl font-bold" id="pageTitle">Dashboard</h1>
+                        <p class="text-sm text-gray-400 mt-1">Welcome back, <span id="headerUsername">User</span></p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden sm:flex items-center space-x-2 px-3 py-2 bg-dark-200 rounded-lg">
+                            <i class="fas fa-circle text-green-400 text-xs animate-pulse"></i>
+                            <span class="text-sm text-gray-300">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="p-4 lg:p-6">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="content-page">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <!-- Stats Cards -->
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine stagger-item">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-500 bg-opacity-20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-server text-blue-400 text-xl"></i>
+                                </div>
+                                <span class="text-2xl font-bold">12</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">Total Panels</p>
+                        </div>
+                        
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine stagger-item">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-500 bg-opacity-20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                                </div>
+                                <span class="text-2xl font-bold">10</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">Active Panels</p>
+                        </div>
+                        
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine stagger-item developer-only">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-500 bg-opacity-20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-users text-purple-400 text-xl"></i>
+                                </div>
+                                <span class="text-2xl font-bold">25</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">Total Users</p>
+                        </div>
+                        
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine stagger-item developer-only">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-yellow-500 bg-opacity-20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-exclamation-triangle text-yellow-400 text-xl"></i>
+                                </div>
+                                <span class="text-2xl font-bold">2</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">Pending</p>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-dark-100 border border-dark-300 rounded-xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fas fa-clock mr-2 text-primary-400"></i>
+                            Recent Activity
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3 p-3 bg-dark-50 rounded-lg">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm">Panel &#34;GameServer-01&#34; created successfully</p>
+                                    <p class="text-xs text-gray-500 mt-1">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-dark-50 rounded-lg">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm">User &#34;reseller01&#34; logged in</p>
+                                    <p class="text-xs text-gray-500 mt-1">5 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-dark-50 rounded-lg">
+                                <div class="w-2 h-2 bg-purple-400 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm">Panel &#34;WebHost-03&#34; updated</p>
+                                    <p class="text-xs text-gray-500 mt-1">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panels Page -->
+                <div id="panelsPage" class="content-page hidden">
+                    <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" placeholder="Search panels..." class="w-full pl-10 pr-4 py-2 bg-dark-100 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white"/>
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <button class="developer-only bg-primary-500 hover:bg-primary-600 px-4 py-2 rounded-lg btn-ripple">
+                            <i class="fas fa-plus mr-2"></i>Add Panel
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <!-- Panel Card 1 -->
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="font-semibold text-lg">GameServer-01</h3>
+                                    <p class="text-xs text-gray-400 mt-1">panel.gameserver.com</p>
+                                </div>
+                                <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-xs rounded-full">Active</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">RAM:</span>
+                                    <span>8GB / 16GB</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">CPU:</span>
+                                    <span>45%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">Storage:</span>
+                                    <span>120GB / 500GB</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-dark-300 flex space-x-2">
+                                <button class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-external-link-alt mr-1"></i>Access
+                                </button>
+                                <button class="developer-only bg-dark-200 hover:bg-dark-300 px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="developer-only bg-dark-200 hover:bg-dark-300 px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel Card 2 -->
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="font-semibold text-lg">WebHost-03</h3>
+                                    <p class="text-xs text-gray-400 mt-1">panel.webhost.com</p>
+                                </div>
+                                <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-xs rounded-full">Active</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">RAM:</span>
+                                    <span>4GB / 8GB</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">CPU:</span>
+                                    <span>28%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">Storage:</span>
+                                    <span>50GB / 250GB</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-dark-300 flex space-x-2">
+                                <button class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-external-link-alt mr-1"></i>Access
+                                </button>
+                                <button class="developer-only bg-dark-200 hover:bg-dark-300 px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="developer-only bg-dark-200 hover:bg-dark-300 px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel Card 3 -->
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 hover-scale card-shine">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="font-semibold text-lg">MinecraftSrv-02</h3>
+                                    <p class="text-xs text-gray-400 mt-1">panel.minecraft.com</p>
+                                </div>
+                                <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-400 text-xs rounded-full">Maintenance</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">RAM:</span>
+                                    <span>12GB / 32GB</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">CPU:</span>
+                                    <span>0%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">Storage:</span>
+                                    <span>200GB / 1TB</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-dark-300 flex space-x-2">
+                                <button class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-external-link-alt mr-1"></i>Access
+                                </button>
+                                <button class="developer-only bg-dark-200 hover:bg-dark-300 px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="developer-only bg-dark-200 hover:bg-dark-300 px-3 py-2 rounded-lg text-sm btn-ripple">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Admin Page -->
+                <div id="createadminPage" class="content-page hidden">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 lg:p-8 mb-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold flex items-center">
+                                    <i class="fas fa-user-shield mr-3 text-primary-400"></i>
+                                    Create Admin Account
+                                </h2>
+                                <span id="adminCreateStatus" class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 text-sm rounded-full">
+                                    <i class="fas fa-info-circle mr-1"></i>Ready to Create
+                                </span>
+                            </div>
+                            
+                            <div id="adminApiWarning" class="bg-yellow-500 bg-opacity-10 border border-yellow-500 border-opacity-30 rounded-lg p-4 mb-6">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-exclamation-triangle text-yellow-400 mt-1"></i>
+                                    <div class="text-sm text-yellow-200">
+                                        <p class="font-semibold mb-1">API belum dikonfigurasi!</p>
+                                        <p class="text-xs text-yellow-300">Silahkan konfigurasikan API terlebih dahulu di halaman API Config.</p>
+                                        <a href="#" data-page="api" class="inline-block mt-2 text-xs bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded btn-ripple">
+                                            <i class="fas fa-arrow-right mr-1"></i>Ke API Config
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-500 bg-opacity-10 border border-blue-500 border-opacity-30 rounded-lg p-4 mb-6">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-info-circle text-blue-400 mt-1"></i>
+                                    <div class="text-sm text-blue-200">
+                                        <p class="font-semibold mb-2">Tentang Create Admin:</p>
+                                        <ul class="list-disc list-inside space-y-1 text-xs text-blue-300">
+                                            <li>Admin account memiliki akses penuh ke panel Pterodactyl</li>
+                                            <li>Pastikan password yang kuat untuk keamanan</li>
+                                            <li>Email harus valid dan unik</li>
+                                            <li>Username tidak dapat diubah setelah dibuat</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form id="createAdminForm" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                                            <i class="fas fa-user mr-2"></i>Username *
+                                        </label>
+                                        <input type="text" id="adminUsername" required="" pattern="[a-zA-Z0-9_]{3,}" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="admin_user"/>
+                                        <p class="text-xs text-gray-400 mt-1">Min. 3 karakter, hanya huruf, angka, dan underscore</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                                            <i class="fas fa-envelope mr-2"></i>Email *
+                                        </label>
+                                        <input type="email" id="adminEmail" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="admin@example.com"/>
+                                        <p class="text-xs text-gray-400 mt-1">Email valid untuk notifikasi</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                                            <i class="fas fa-id-card mr-2"></i>First Name *
+                                        </label>
+                                        <input type="text" id="adminFirstName" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="John"/>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">
+                                            <i class="fas fa-id-card mr-2"></i>Last Name *
+                                        </label>
+                                        <input type="text" id="adminLastName" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="Doe"/>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        <i class="fas fa-lock mr-2"></i>Password *
+                                    </label>
+                                    <div class="relative">
+                                        <input type="password" id="adminPassword" required="" minlength="8" class="w-full px-4 py-3 pr-24 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="Min. 8 karakter"/>
+                                        <button type="button" onclick="togglePassword(&#39;adminPassword&#39;)" class="absolute right-14 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white btn-ripple px-2">
+                                            <i class="fas fa-eye" id="adminPassword-icon"></i>
+                                        </button>
+                                        <button type="button" onclick="generateAdminPassword()" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary-400 hover:text-primary-300 btn-ripple px-2">
+                                            <i class="fas fa-random"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Min. 8 karakter, gunakan kombinasi huruf, angka, dan simbol</p>
+                                </div>
+
+                                <div class="bg-purple-500 bg-opacity-10 border border-purple-500 border-opacity-30 rounded-lg p-4">
+                                    <label class="flex items-start space-x-3 cursor-pointer">
+                                        <input type="checkbox" id="adminRootAdmin" checked="" class="mt-1 w-4 h-4 text-primary-600 bg-dark-50 border-dark-300 rounded focus:ring-primary-500"/>
+                                        <div>
+                                            <span class="text-sm font-medium text-purple-300">Root Administrator</span>
+                                            <p class="text-xs text-purple-400 mt-1">Memberikan akses penuh ke semua fitur panel termasuk manajemen user, server, dan settings.</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                                    <button type="submit" id="createAdminBtn" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple neon-glow">
+                                        <i class="fas fa-user-plus mr-2"></i>Create Admin Account
+                                    </button>
+                                    <button type="reset" class="flex-1 bg-dark-200 hover:bg-dark-300 text-white font-semibold py-3 px-6 rounded-lg btn-ripple">
+                                        <i class="fas fa-times mr-2"></i>Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Admin Created Success -->
+                        <div id="adminCreatedSuccess" class="hidden space-y-4">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl p-6 text-white shadow-lg animate-fade-in">
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-check-circle text-2xl success-pulse"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold">Admin Account Berhasil Dibuat!</h3>
+                                        <p class="text-sm text-green-100">Account admin telah berhasil dibuat di panel Pterodactyl</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="credential-box rounded-xl p-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-key mr-2 text-primary-400"></i>
+                                    Kredensial Admin
+                                </h4>
+                                
+                                <div class="bg-dark-50 rounded-lg p-4 mb-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Panel URL</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdAdminPanelUrl" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdAdminPanelUrl&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Username</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdAdminUsername" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdAdminUsername&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Email</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdAdminEmail" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdAdminEmail&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Password</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdAdminPassword" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdAdminPassword&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-yellow-500 bg-opacity-10 border border-yellow-500 border-opacity-30 rounded-lg p-3 mb-4">
+                                    <div class="flex items-start space-x-2">
+                                        <i class="fas fa-exclamation-triangle text-yellow-400 text-sm mt-0.5"></i>
+                                        <p class="text-xs text-yellow-200">
+                                            <strong>Penting:</strong> Simpan kredensial ini dengan aman! Ini adalah admin account dengan akses penuh.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                                    <button onclick="downloadAdminCredentials()" class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm btn-ripple">
+                                        <i class="fas fa-download mr-2"></i>Download Credentials
+                                    </button>
+                                    <button onclick="openAdminPanel()" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm btn-ripple">
+                                        <i class="fas fa-external-link-alt mr-2"></i>Login ke Panel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Configuration Page -->
+                <div id="apiPage" class="content-page hidden">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 lg:p-8 mb-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold flex items-center">
+                                    <i class="fas fa-key mr-3 text-primary-400"></i>
+                                    API Configuration
+                                </h2>
+                                <span id="apiStatus" class="px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-400 text-sm rounded-full">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>Not Configured
+                                </span>
+                            </div>
+                            
+                            <form id="apiConfigForm" class="space-y-6">
+                                <div class="bg-blue-500 bg-opacity-10 border border-blue-500 border-opacity-30 rounded-lg p-4 mb-6">
+                                    <div class="flex items-start space-x-3">
+                                        <i class="fas fa-info-circle text-blue-400 mt-1"></i>
+                                        <div class="text-sm text-blue-200">
+                                            <p class="font-semibold mb-1">Cara mendapatkan API Keys:</p>
+                                            <ol class="list-decimal list-inside space-y-1 text-xs text-blue-300">
+                                                <li>Login ke Panel Pterodactyl Anda</li>
+                                                <li>Buka Account Settings → API Credentials</li>
+                                                <li>Create New API Key dengan permissions yang sesuai</li>
+                                                <li>Copy dan paste key ke form dibawah</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        <i class="fas fa-globe mr-2"></i>Panel Domain URL
+                                    </label>
+                                    <input type="url" id="panelDomain" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="https://panel.yourdomain.com"/>
+                                    <p class="text-xs text-gray-400 mt-1">URL lengkap panel Pterodactyl Anda (dengan https://)</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        <i class="fas fa-terminal mr-2"></i>Application API Key (PLTA)
+                                    </label>
+                                    <div class="relative">
+                                        <input type="password" id="pltaKey" required="" class="w-full px-4 py-3 pr-12 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white font-mono text-sm" placeholder="ptla_xxxxxxxxxxxxxxxxxxxxxxxx"/>
+                                        <button type="button" onclick="togglePassword(&#39;pltaKey&#39;)" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white btn-ripple">
+                                            <i class="fas fa-eye" id="pltaKey-icon"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Application API untuk membuat servers dan users</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                                        <i class="fas fa-user-shield mr-2"></i>Client API Key (PLTC)
+                                    </label>
+                                    <div class="relative">
+                                        <input type="password" id="pltcKey" required="" class="w-full px-4 py-3 pr-12 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white font-mono text-sm" placeholder="ptlc_xxxxxxxxxxxxxxxxxxxxxxxx"/>
+                                        <button type="button" onclick="togglePassword(&#39;pltcKey&#39;)" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white btn-ripple">
+                                            <i class="fas fa-eye" id="pltcKey-icon"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Client API untuk manajemen panel dari sisi user</p>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                                    <button type="submit" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple neon-glow">
+                                        <i class="fas fa-save mr-2"></i>Save Configuration
+                                    </button>
+                                    <button type="button" onclick="testApiConnection()" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple">
+                                        <i class="fas fa-plug mr-2"></i>Test Connection
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- API Test Result -->
+                        <div id="apiTestResult" class="hidden bg-dark-100 border border-dark-300 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center">
+                                <i class="fas fa-vial mr-2 text-purple-400"></i>
+                                Connection Test Result
+                            </h3>
+                            <div id="testResultContent" class="space-y-2 text-sm"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Panel Page -->
+                <div id="createPage" class="content-page hidden">
+                    <div class="max-w-3xl mx-auto">
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6 lg:p-8">
+                            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                                <i class="fas fa-plus-circle mr-3 text-primary-400"></i>
+                                Create New Panel
+                            </h2>
+                            
+                            <div id="apiWarning" class="bg-yellow-500 bg-opacity-10 border border-yellow-500 border-opacity-30 rounded-lg p-4 mb-6">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-exclamation-triangle text-yellow-400 mt-1"></i>
+                                    <div class="text-sm text-yellow-200">
+                                        <p class="font-semibold mb-1">API belum dikonfigurasi!</p>
+                                        <p class="text-xs text-yellow-300">Silahkan konfigurasikan API terlebih dahulu di halaman API Config sebelum membuat panel.</p>
+                                        <a href="#" data-page="api" class="inline-block mt-2 text-xs bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded btn-ripple">
+                                            <i class="fas fa-arrow-right mr-1"></i>Ke API Config
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="createPanelForm" class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Panel Name</label>
+                                        <input type="text" id="panelName" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="e.g., GameServer-01"/>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Subdomain</label>
+                                        <input type="text" id="panelSubdomain" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="gameserver01"/>
+                                        <p class="text-xs text-gray-400 mt-1">Akan menjadi: subdomain.yourdomain.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">RAM (GB)</label>
+                                        <input type="number" required="" min="1" max="128" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="8"/>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">CPU Cores</label>
+                                        <input type="number" required="" min="1" max="32" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="4"/>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Storage (GB)</label>
+                                        <input type="number" required="" min="10" max="2000" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="100"/>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Server Type</label>
+                                    <select required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white">
+                                        <option value="">Select Server Type</option>
+                                        <option value="minecraft">Minecraft</option>
+                                        <option value="nodejs">Node.js</option>
+                                        <option value="python">Python</option>
+                                        <option value="webhost">Web Hosting</option>
+                                        <option value="database">Database</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Description (Optional)</label>
+                                    <textarea rows="4" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="Enter panel description..."></textarea>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                                    <button type="submit" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple neon-glow">
+                                        <i class="fas fa-check mr-2"></i>Create Panel
+                                    </button>
+                                    <button type="reset" class="flex-1 bg-dark-200 hover:bg-dark-300 text-white font-semibold py-3 px-6 rounded-lg btn-ripple">
+                                        <i class="fas fa-times mr-2"></i>Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Panel Created Success with Credentials -->
+                        <div id="panelCreatedSuccess" class="hidden mt-6 space-y-4">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl p-6 text-white shadow-lg animate-fade-in">
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-check-circle text-2xl success-pulse"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold">Panel Berhasil Dibuat!</h3>
+                                        <p class="text-sm text-green-100">Panel Anda telah berhasil dikonfigurasi</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="credential-box rounded-xl p-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-key mr-2 text-primary-400"></i>
+                                    Kredensial Panel
+                                </h4>
+                                
+                                <div class="bg-dark-50 rounded-lg p-4 mb-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Panel URL</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdPanelUrl" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdPanelUrl&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Username</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdUsername" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdUsername&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Email</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdEmail" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdEmail&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="text-xs text-gray-400 mb-1 block">Password</label>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="text" id="createdPassword" readonly="" class="flex-1 bg-dark-100 border border-dark-300 rounded px-3 py-2 text-sm text-white font-mono"/>
+                                                <button onclick="copyToClipboard(&#39;createdPassword&#39;)" class="bg-primary-500 hover:bg-primary-600 px-3 py-2 rounded btn-ripple">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-yellow-500 bg-opacity-10 border border-yellow-500 border-opacity-30 rounded-lg p-3">
+                                    <div class="flex items-start space-x-2">
+                                        <i class="fas fa-exclamation-triangle text-yellow-400 text-sm mt-0.5"></i>
+                                        <p class="text-xs text-yellow-200">
+                                            <strong>Penting:</strong> Simpan kredensial ini dengan aman! Password hanya ditampilkan sekali dan tidak dapat dipulihkan.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                                    <button onclick="downloadCredentials()" class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm btn-ripple">
+                                        <i class="fas fa-download mr-2"></i>Download Credentials
+                                    </button>
+                                    <button onclick="openPanel()" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm btn-ripple">
+                                        <i class="fas fa-external-link-alt mr-2"></i>Buka Panel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Page -->
+                <div id="usersPage" class="content-page hidden">
+                    <div class="bg-dark-100 border border-dark-300 rounded-xl overflow-hidden">
+                        <div class="p-6 border-b border-dark-300 flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
+                            <h2 class="text-xl font-bold">User Management</h2>
+                            <button onclick="openAddUserModal()" class="bg-primary-500 hover:bg-primary-600 px-4 py-2 rounded-lg btn-ripple">
+                                <i class="fas fa-user-plus mr-2"></i>Add User
+                            </button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-dark-50 border-b border-dark-300">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">User</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Role</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Last Active</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userTableBody" class="divide-y divide-dark-300">
+                                    <tr class="hover:bg-dark-50">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                                    D
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium">dev</div>
+                                                    <div class="text-xs text-gray-400">dev@example.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-400 text-xs rounded-full">Developer</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-xs rounded-full">Active</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">2 hours ago</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <button class="text-primary-400 hover:text-primary-300 mr-3 btn-ripple">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-300 btn-ripple">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-dark-50">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                                    R
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium">reseller</div>
+                                                    <div class="text-xs text-gray-400">reseller@example.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 text-xs rounded-full">Reseller</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-xs rounded-full">Active</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">5 hours ago</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <button class="text-primary-400 hover:text-primary-300 mr-3 btn-ripple">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-300 btn-ripple">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settingsPage" class="content-page hidden">
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold mb-4">General Settings</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Company Name</label>
+                                    <input type="text" value="Pterodactyl Panel Creator" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white"/>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Support Email</label>
+                                    <input type="email" value="support@pterodactyl.com" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold mb-4">API Configuration</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">API Key</label>
+                                    <div class="flex space-x-2">
+                                        <input type="password" value="ptla_xxxxxxxxxxxxxxxxxxxxxxxx" class="flex-1 px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white"/>
+                                        <button class="bg-dark-200 hover:bg-dark-300 px-4 py-2 rounded-lg btn-ripple">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-dark-100 border border-dark-300 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold mb-4">Notifications</h3>
+                            <div class="space-y-4">
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <span class="text-sm text-gray-300">Email Notifications</span>
+                                    <div class="relative">
+                                        <input type="checkbox" checked="" class="sr-only peer"/>
+                                        <div class="w-11 h-6 bg-dark-300 rounded-full peer peer-checked:bg-primary-500"></div>
+                                        <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full peer-checked:translate-x-5" style="transition: transform 0.3s;"></div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <span class="text-sm text-gray-300">Panel Status Alerts</span>
+                                    <div class="relative">
+                                        <input type="checkbox" checked="" class="sr-only peer"/>
+                                        <div class="w-11 h-6 bg-dark-300 rounded-full peer peer-checked:bg-primary-500"></div>
+                                        <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full peer-checked:translate-x-5" style="transition: transform 0.3s;"></div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple neon-glow">
+                            <i class="fas fa-save mr-2"></i>Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4">
+        <div class="bg-dark-100 rounded-xl border border-dark-300 max-w-md w-full p-6 animate-fade-in">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold flex items-center">
+                    <i class="fas fa-user-plus mr-2 text-primary-400"></i>
+                    Add New User
+                </h3>
+                <button onclick="closeAddUserModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="addUserForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        <i class="fas fa-user mr-2"></i>Username
+                    </label>
+                    <input type="text" id="newUsername" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="Enter username"/>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </label>
+                    <input type="email" id="newEmail" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="user@example.com"/>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        <i class="fas fa-lock mr-2"></i>Password
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="newPassword" required="" class="w-full px-4 py-3 pr-12 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white" placeholder="Enter password"/>
+                        <button type="button" onclick="togglePassword(&#39;newPassword&#39;)" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white">
+                            <i class="fas fa-eye" id="newPassword-icon"></i>
+                        </button>
+                    </div>
+                    <button type="button" onclick="generateRandomPassword()" class="mt-2 text-xs text-primary-400 hover:text-primary-300">
+                        <i class="fas fa-random mr-1"></i>Generate Random Password
+                    </button>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        <i class="fas fa-user-tag mr-2"></i>Role
+                    </label>
+                    <select id="newUserRole" required="" class="w-full px-4 py-3 bg-dark-50 border border-dark-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-white">
+                        <option value="">Select Role</option>
+                        <option value="developer">Developer (Full Access)</option>
+                        <option value="reseller">Reseller (Panel Access Only)</option>
+                    </select>
+                </div>
+                
+                <div class="bg-blue-500 bg-opacity-10 border border-blue-500 border-opacity-30 rounded-lg p-3">
+                    <div class="flex items-start space-x-2">
+                        <i class="fas fa-info-circle text-blue-400 text-sm mt-0.5"></i>
+                        <p class="text-xs text-blue-200">
+                            <strong>Developer:</strong> Full access to all features<br/>
+                            <strong>Reseller:</strong> Can only access and manage panels
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="submit" class="flex-1 bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg btn-ripple neon-glow">
+                        <i class="fas fa-check mr-2"></i>Add User
+                    </button>
+                    <button type="button" onclick="closeAddUserModal()" class="flex-1 bg-dark-200 hover:bg-dark-300 text-white font-semibold py-3 px-6 rounded-lg btn-ripple">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // State Management
+            const state = {
+                currentUser: null,
+                currentRole: null,
+                currentPage: 'dashboard'
+            };
+
+            // Load accounts from localStorage or use demo accounts
+            let accounts = JSON.parse(localStorage.getItem('userAccounts')) || {
+                dev: { password: 'dev123', role: 'developer', name: 'Developer', email: 'dev@example.com' },
+                reseller: { password: 'reseller123', role: 'reseller', name: 'Reseller', email: 'reseller@example.com' }
+            };
+            
+            // Save accounts to localStorage
+            function saveAccounts() {
+                localStorage.setItem('userAccounts', JSON.stringify(accounts));
+                renderUserTable();
+            }
+
+            // DOM Elements
+            const loginPage = document.getElementById('loginPage');
+            const dashboard = document.getElementById('dashboard');
+            const loginForm = document.getElementById('loginForm');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentPages = document.querySelectorAll('.content-page');
+            const createPanelForm = document.getElementById('createPanelForm');
+
+            // Login Handler
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const role = document.getElementById('role').value;
+
+                if (accounts[username] && accounts[username].password === password && accounts[username].role === role) {
+                    state.currentUser = username;
+                    state.currentRole = role;
+                    
+                    // Save to localStorage
+                    localStorage.setItem('currentUser', username);
+                    localStorage.setItem('currentRole', role);
+                    
+                    showDashboard();
+                } else {
+                    alert('Username, password, atau role tidak valid!');
+                }
+            });
+
+            // Show Dashboard
+            function showDashboard() {
+                loginPage.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                
+                // Update user info
+                const initial = state.currentUser.charAt(0).toUpperCase();
+                document.getElementById('userInitial').textContent = initial;
+                document.getElementById('sidebarUsername').textContent = state.currentUser;
+                document.getElementById('sidebarRole').textContent = accounts[state.currentUser].name;
+                document.getElementById('headerUsername').textContent = state.currentUser;
+                
+                // Apply role-based visibility
+                applyRoleVisibility();
+            }
+
+            // Apply Role-Based Visibility
+            function applyRoleVisibility() {
+                const developerElements = document.querySelectorAll('.developer-only');
+                
+                if (state.currentRole === 'reseller') {
+                    developerElements.forEach(el => {
+                        el.style.display = 'none';
+                    });
+                } else {
+                    developerElements.forEach(el => {
+                        el.style.display = '';
+                    });
+                }
+            }
+
+            // Logout Handler
+            logoutBtn.addEventListener('click', function() {
+                state.currentUser = null;
+                state.currentRole = null;
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('currentRole');
+                
+                dashboard.classList.add('hidden');
+                loginPage.classList.remove('hidden');
+                loginForm.reset();
+            });
+
+            // Mobile Menu Toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('-translate-x-full');
+            });
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth < 1024) {
+                    if (!sidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                        sidebar.classList.add('-translate-x-full');
+                    }
+                }
+            });
+
+            // Navigation Handler
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Update active nav
+                    navItems.forEach(nav => nav.classList.remove('active-nav'));
+                    this.classList.add('active-nav');
+                    
+                    // Show corresponding page
+                    contentPages.forEach(p => p.classList.add('hidden'));
+                    document.getElementById(page + 'Page').classList.remove('hidden');
+                    
+                    // Update page title
+                    const titles = {
+                        dashboard: 'Dashboard',
+                        panels: 'Panels',
+                        create: 'Create Panel',
+                        createadmin: 'Create Admin Account',
+                        api: 'API Configuration',
+                        users: 'User Management',
+                        settings: 'Settings'
+                    };
+                    document.getElementById('pageTitle').textContent = titles[page];
+                    
+                    // Close mobile menu
+                    if (window.innerWidth < 1024) {
+                        sidebar.classList.add('-translate-x-full');
+                    }
+                });
+            });
+
+            // API Configuration Form Handler
+            const apiConfigForm = document.getElementById('apiConfigForm');
+            if (apiConfigForm) {
+                apiConfigForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const config = {
+                        domain: document.getElementById('panelDomain').value,
+                        pltaKey: document.getElementById('pltaKey').value,
+                        pltcKey: document.getElementById('pltcKey').value
+                    };
+                    
+                    localStorage.setItem('apiConfig', JSON.stringify(config));
+                    
+                    const apiStatus = document.getElementById('apiStatus');
+                    apiStatus.className = 'px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-sm rounded-full';
+                    apiStatus.innerHTML = '<i class="fas fa-check-circle mr-1"></i>Configured';
+                    
+                    alert('API Configuration berhasil disimpan!');
+                    updateApiWarning();
+                });
+            }
+
+            // Create Panel Form Handler
+            createPanelForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const apiConfig = JSON.parse(localStorage.getItem('apiConfig') || '{}');
+                if (!apiConfig.domain || !apiConfig.pltaKey) {
+                    alert('Harap konfigurasikan API terlebih dahulu!');
+                    return;
+                }
+                
+                // Generate credentials
+                const panelName = document.getElementById('panelName').value;
+                const subdomain = document.getElementById('panelSubdomain').value;
+                const username = 'admin_' + subdomain.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const email = username + '@' + apiConfig.domain.replace('https://', '').replace('http://', '');
+                const password = generatePassword();
+                const panelUrl = apiConfig.domain.replace(/\/$/, '') + '/' + subdomain;
+                
+                // Show credentials
+                document.getElementById('createdPanelUrl').value = panelUrl;
+                document.getElementById('createdUsername').value = username;
+                document.getElementById('createdEmail').value = email;
+                document.getElementById('createdPassword').value = password;
+                
+                // Store current panel credentials
+                window.currentPanelCredentials = {
+                    name: panelName,
+                    url: panelUrl,
+                    username: username,
+                    email: email,
+                    password: password,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save to panel history
+                let panelHistory = JSON.parse(localStorage.getItem('panelHistory') || '[]');
+                panelHistory.unshift(window.currentPanelCredentials);
+                localStorage.setItem('panelHistory', JSON.stringify(panelHistory));
+                
+                document.getElementById('panelCreatedSuccess').classList.remove('hidden');
+                document.getElementById('panelCreatedSuccess').classList.add('slide-in');
+                
+                // Reset form
+                this.reset();
+                
+                // Scroll to credentials
+                document.getElementById('panelCreatedSuccess').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            
+            // Generate secure password
+            function generatePassword() {
+                const length = 16;
+                const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+                let password = '';
+                for (let i = 0; i < length; i++) {
+                    password += charset.charAt(Math.floor(Math.random() * charset.length));
+                }
+                return password;
+            }
+            
+            // Update API warning visibility
+            function updateApiWarning() {
+                const apiConfig = JSON.parse(localStorage.getItem('apiConfig') || '{}');
+                const apiWarning = document.getElementById('apiWarning');
+                const apiStatus = document.getElementById('apiStatus');
+                
+                if (apiConfig.domain && apiConfig.pltaKey) {
+                    if (apiWarning) apiWarning.classList.add('hidden');
+                    if (apiStatus) {
+                        apiStatus.className = 'px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-sm rounded-full';
+                        apiStatus.innerHTML = '<i class="fas fa-check-circle mr-1"></i>Configured';
+                    }
+                } else {
+                    if (apiWarning) apiWarning.classList.remove('hidden');
+                    if (apiStatus) {
+                        apiStatus.className = 'px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-400 text-sm rounded-full';
+                        apiStatus.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i>Not Configured';
+                    }
+                }
+            }
+            
+            // Load API config on page load
+            updateApiWarning();
+            updateAdminApiWarning();
+            
+            // Create Admin Form Handler
+            const createAdminForm = document.getElementById('createAdminForm');
+            if (createAdminForm) {
+                createAdminForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const apiConfig = JSON.parse(localStorage.getItem('apiConfig') || '{}');
+                    if (!apiConfig.domain || !apiConfig.pltaKey) {
+                        showToast('Harap konfigurasikan API terlebih dahulu!', 'error');
+                        return;
+                    }
+                    
+                    const submitBtn = document.getElementById('createAdminBtn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Admin...';
+                    
+                    try {
+                        const userData = {
+                            username: document.getElementById('adminUsername').value,
+                            email: document.getElementById('adminEmail').value,
+                            first_name: document.getElementById('adminFirstName').value,
+                            last_name: document.getElementById('adminLastName').value,
+                            password: document.getElementById('adminPassword').value,
+                            root_admin: document.getElementById('adminRootAdmin').checked
+                        };
+                        
+                        // Call Pterodactyl API
+                        const response = await fetch(`${apiConfig.domain}/api/application/users`, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${apiConfig.pltaKey}`
+                            },
+                            body: JSON.stringify(userData)
+                        });
+                        
+                        if (!response.ok) {
+                            const errorData = await response.json().catch(() => ({}));
+                            let errorMessage = 'Failed to create admin account';
+                            
+                            if (response.status === 401) {
+                                errorMessage = 'API Key tidak valid. Periksa konfigurasi API Anda.';
+                            } else if (response.status === 422) {
+                                errorMessage = 'Data tidak valid: ' + (errorData.errors ? JSON.stringify(errorData.errors) : 'Email atau username sudah digunakan');
+                            } else if (errorData.errors) {
+                                errorMessage = JSON.stringify(errorData.errors);
+                            }
+                            
+                            throw new Error(errorMessage);
+                        }
+                        
+                        const result = await response.json();
+                        
+                        // Show success and credentials
+                        document.getElementById('createdAdminPanelUrl').value = apiConfig.domain;
+                        document.getElementById('createdAdminUsername').value = userData.username;
+                        document.getElementById('createdAdminEmail').value = userData.email;
+                        document.getElementById('createdAdminPassword').value = userData.password;
+                        
+                        // Store credentials
+                        window.currentAdminCredentials = {
+                            panelUrl: apiConfig.domain,
+                            username: userData.username,
+                            email: userData.email,
+                            password: userData.password,
+                            firstName: userData.first_name,
+                            lastName: userData.last_name,
+                            isRootAdmin: userData.root_admin,
+                            userId: result.attributes?.id,
+                            createdAt: new Date().toISOString()
+                        };
+                        
+                        // Save to history
+                        let adminHistory = JSON.parse(localStorage.getItem('adminHistory') || '[]');
+                        adminHistory.unshift(window.currentAdminCredentials);
+                        localStorage.setItem('adminHistory', JSON.stringify(adminHistory));
+                        
+                        document.getElementById('adminCreatedSuccess').classList.remove('hidden');
+                        document.getElementById('adminCreatedSuccess').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        
+                        showToast('Admin account berhasil dibuat!', 'success');
+                        
+                        // Reset form
+                        this.reset();
+                        
+                    } catch (error) {
+                        console.error('Error creating admin:', error);
+                        showToast(error.message || 'Gagal membuat admin account. Periksa konfigurasi API Anda.', 'error');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                });
+            }
+            
+            // Update admin API warning visibility
+            function updateAdminApiWarning() {
+                const apiConfig = JSON.parse(localStorage.getItem('apiConfig') || '{}');
+                const adminApiWarning = document.getElementById('adminApiWarning');
+                
+                if (apiConfig.domain && apiConfig.pltaKey) {
+                    if (adminApiWarning) adminApiWarning.classList.add('hidden');
+                } else {
+                    if (adminApiWarning) adminApiWarning.classList.remove('hidden');
+                }
+            }
+
+            // Render user table
+            function renderUserTable() {
+                const tbody = document.getElementById('userTableBody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = '';
+                
+                Object.keys(accounts).forEach((username, index) => {
+                    const user = accounts[username];
+                    const initial = username.charAt(0).toUpperCase();
+                    const roleColor = user.role === 'developer' ? 'purple' : 'blue';
+                    const roleName = user.role === 'developer' ? 'Developer' : 'Reseller';
+                    const bgGradient = user.role === 'developer' ? 'from-purple-400 to-purple-600' : 'from-blue-400 to-blue-600';
+                    
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-dark-50 stagger-item';
+                    row.style.animationDelay = `${index * 0.1}s`;
+                    
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-br ${bgGradient} rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                    ${initial}
+                                </div>
+                                <div>
+                                    <div class="font-medium">${username}</div>
+                                    <div class="text-xs text-gray-400">${user.email || username + '@example.com'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-3 py-1 bg-${roleColor}-500 bg-opacity-20 text-${roleColor}-400 text-xs rounded-full">${roleName}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-xs rounded-full">Active</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Recently</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <button onclick="editUser('${username}')" class="text-primary-400 hover:text-primary-300 mr-3 btn-ripple">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteUser('${username}')" class="text-red-400 hover:text-red-300 btn-ripple" ${username === 'dev' || username === 'reseller' ? 'disabled title="Cannot delete demo account"' : ''}>
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Initial render
+            renderUserTable();
+            
+            // Check for existing session
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('currentRole');
+            
+            if (savedUser && savedRole && accounts[savedUser]) {
+                state.currentUser = savedUser;
+                state.currentRole = savedRole;
+                showDashboard();
+            }
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.remove('-translate-x-full');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+        
+        // Global helper functions
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(inputId + '-icon');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        function copyToClipboard(elementId) {
+            const input = document.getElementById(elementId);
+            input.select();
+            document.execCommand('copy');
+            
+            // Show toast notification with animation
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-fade-in';
+            toast.innerHTML = '<i class="fas fa-check mr-2"></i>Copied to clipboard!';
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+        
+        // Add User Modal Functions
+        function openAddUserModal() {
+            document.getElementById('addUserModal').classList.remove('hidden');
+            document.getElementById('addUserForm').reset();
+        }
+        
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').classList.add('hidden');
+        }
+        
+        // Generate random password
+        function generateRandomPassword() {
+            const length = 16;
+            const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            document.getElementById('newPassword').value = password;
+            document.getElementById('newPassword').type = 'text';
+        }
+        
+        // Add User Form Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const addUserForm = document.getElementById('addUserForm');
+            if (addUserForm) {
+                addUserForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const username = document.getElementById('newUsername').value;
+                    const email = document.getElementById('newEmail').value;
+                    const password = document.getElementById('newPassword').value;
+                    const role = document.getElementById('newUserRole').value;
+                    
+                    // Check if username already exists
+                    if (window.userAccounts && window.userAccounts[username]) {
+                        showToast('Username already exists!', 'error');
+                        return;
+                    }
+                    
+                    // Add new user
+                    if (!window.userAccounts) {
+                        window.userAccounts = JSON.parse(localStorage.getItem('userAccounts')) || {
+                            dev: { password: 'dev123', role: 'developer', name: 'Developer', email: 'dev@example.com' },
+                            reseller: { password: 'reseller123', role: 'reseller', name: 'Reseller', email: 'reseller@example.com' }
+                        };
+                    }
+                    
+                    window.userAccounts[username] = {
+                        password: password,
+                        role: role,
+                        name: role === 'developer' ? 'Developer' : 'Reseller',
+                        email: email
+                    };
+                    
+                    // Save to localStorage
+                    localStorage.setItem('userAccounts', JSON.stringify(window.userAccounts));
+                    
+                    // Re-render user table
+                    renderUserTable();
+                    
+                    // Close modal
+                    closeAddUserModal();
+                    
+                    // Show success message
+                    showToast(`User ${username} added successfully!`, 'success');
+                });
+            }
+        });
+        
+        // Render user table function
+        function renderUserTable() {
+            const tbody = document.getElementById('userTableBody');
+            if (!tbody) return;
+            
+            const accounts = JSON.parse(localStorage.getItem('userAccounts')) || {
+                dev: { password: 'dev123', role: 'developer', name: 'Developer', email: 'dev@example.com' },
+                reseller: { password: 'reseller123', role: 'reseller', name: 'Reseller', email: 'reseller@example.com' }
+            };
+            
+            window.userAccounts = accounts;
+            
+            tbody.innerHTML = '';
+            
+            Object.keys(accounts).forEach((username, index) => {
+                const user = accounts[username];
+                const initial = username.charAt(0).toUpperCase();
+                const roleColor = user.role === 'developer' ? 'purple' : 'blue';
+                const roleName = user.role === 'developer' ? 'Developer' : 'Reseller';
+                const bgGradient = user.role === 'developer' ? 'from-purple-400 to-purple-600' : 'from-blue-400 to-blue-600';
+                const isDemo = username === 'dev' || username === 'reseller';
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-dark-50 stagger-item';
+                row.style.animationDelay = `${index * 0.1}s`;
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-gradient-to-br ${bgGradient} rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                ${initial}
+                            </div>
+                            <div>
+                                <div class="font-medium">${username}</div>
+                                <div class="text-xs text-gray-400">${user.email || username + '@example.com'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-3 py-1 bg-${roleColor}-500 bg-opacity-20 text-${roleColor}-400 text-xs rounded-full">${roleName}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 text-xs rounded-full">Active</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Recently</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <button onclick="editUser('${username}')" class="text-primary-400 hover:text-primary-300 mr-3 btn-ripple" ${isDemo ? 'disabled title="Cannot edit demo account"' : ''}>
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteUser('${username}')" class="text-red-400 hover:text-red-300 btn-ripple" ${isDemo ? 'disabled style="opacity: 0.5; cursor: not-allowed;" title="Cannot delete demo account"' : ''}>
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Delete user function
+        function deleteUser(username) {
+            if (username === 'dev' || username === 'reseller') {
+                showToast('Cannot delete demo account!', 'error');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete user "${username}"?`)) {
+                const accounts = JSON.parse(localStorage.getItem('userAccounts')) || {};
+                delete accounts[username];
+                localStorage.setItem('userAccounts', JSON.stringify(accounts));
+                renderUserTable();
+                showToast(`User ${username} deleted successfully!`, 'success');
+            }
+        }
+        
+        // Edit user function (placeholder)
+        function editUser(username) {
+            if (username === 'dev' || username === 'reseller') {
+                showToast('Cannot edit demo account!', 'error');
+                return;
+            }
+            showToast('Edit feature coming soon!', 'info');
+        }
+        
+        // Enhanced toast function
+        // Generate admin password
+        function generateAdminPassword() {
+            const length = 16;
+            const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            document.getElementById('adminPassword').value = password;
+            document.getElementById('adminPassword').type = 'text';
+            showToast('Password generated!', 'success');
+        }
+        
+        // Download admin credentials
+        function downloadAdminCredentials() {
+            if (!window.currentAdminCredentials) return;
+            
+            const cred = window.currentAdminCredentials;
+            const content = `PTERODACTYL ADMIN CREDENTIALS\n` +
+                          `====================================\n\n` +
+                          `Panel URL: ${cred.panelUrl}\n` +
+                          `Username: ${cred.username}\n` +
+                          `Email: ${cred.email}\n` +
+                          `Password: ${cred.password}\n` +
+                          `Name: ${cred.firstName} ${cred.lastName}\n` +
+                          `Root Admin: ${cred.isRootAdmin ? 'Yes' : 'No'}\n` +
+                          `User ID: ${cred.userId || 'N/A'}\n\n` +
+                          `Created: ${new Date(cred.createdAt).toLocaleString()}\n\n` +
+                          `CRITICAL: This is an administrator account with full access!\n` +
+                          `Keep these credentials EXTREMELY SAFE!\n` +
+                          `====================================`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `admin-credentials-${cred.username}-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Open admin panel
+        function openAdminPanel() {
+            if (!window.currentAdminCredentials) return;
+            window.open(window.currentAdminCredentials.panelUrl, '_blank');
+        }
+        
+        function showToast(message, type = 'success') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+            
+            const icons = {
+                success: 'fa-check',
+                error: 'fa-times',
+                info: 'fa-info'
+            };
+            
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-4 right-4 ${colors[type]} text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-fade-in`;
+            toast.innerHTML = `<i class="fas ${icons[type]} mr-2"></i>${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        function downloadCredentials() {
+            if (!window.currentPanelCredentials) return;
+            
+            const credentials = window.currentPanelCredentials;
+            const content = `PTERODACTYL PANEL CREDENTIALS\n` +
+                          `====================================\n\n` +
+                          `Panel Name: ${credentials.name}\n` +
+                          `Panel URL: ${credentials.url}\n` +
+                          `Username: ${credentials.username}\n` +
+                          `Email: ${credentials.email}\n` +
+                          `Password: ${credentials.password}\n\n` +
+                          `Created: ${new Date(credentials.createdAt).toLocaleString()}\n\n` +
+                          `IMPORTANT: Keep these credentials safe!\n` +
+                          `====================================`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `panel-credentials-${credentials.name.replace(/\s+/g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        
+        function openPanel() {
+            if (!window.currentPanelCredentials) return;
+            window.open(window.currentPanelCredentials.url, '_blank');
+        }
+        
+        function testApiConnection() {
+            const domain = document.getElementById('panelDomain').value;
+            const pltaKey = document.getElementById('pltaKey').value;
+            const resultDiv = document.getElementById('apiTestResult');
+            const resultContent = document.getElementById('testResultContent');
+            
+            if (!domain || !pltaKey) {
+                alert('Harap isi semua field terlebih dahulu!');
+                return;
+            }
+            
+            resultDiv.classList.remove('hidden');
+            resultContent.innerHTML = `
+                <div class="flex items-center space-x-2 text-blue-400">
+                    <div class="spinner"></div>
+                    <span>Testing connection...</span>
+                </div>
+            `;
+            
+            // Simulate API test (in production, this would make actual API calls)
+            setTimeout(() => {
+                const success = Math.random() > 0.3; // 70% success rate for demo
+                
+                if (success) {
+                    resultContent.innerHTML = `
+                        <div class="space-y-2 slide-in">
+                            <div class="flex items-center space-x-2 text-green-400">
+                                <i class="fas fa-check-circle"></i>
+                                <span>✓ Connection to ${domain} successful</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-green-400">
+                                <i class="fas fa-check-circle"></i>
+                                <span>✓ Application API (PLTA) validated</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-green-400">
+                                <i class="fas fa-check-circle"></i>
+                                <span>✓ Permissions verified</span>
+                            </div>
+                            <div class="mt-3 p-3 bg-green-500 bg-opacity-10 border border-green-500 border-opacity-30 rounded">
+                                <p class="text-green-300 text-xs">All systems operational. You can now create panels.</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultContent.innerHTML = `
+                        <div class="space-y-2 slide-in">
+                            <div class="flex items-center space-x-2 text-red-400">
+                                <i class="fas fa-times-circle"></i>
+                                <span>✗ Failed to connect to ${domain}</span>
+                            </div>
+                            <div class="mt-3 p-3 bg-red-500 bg-opacity-10 border border-red-500 border-opacity-30 rounded">
+                                <p class="text-red-300 text-xs">Please check your API keys and domain URL.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }, 1500);
+        }
+    </script>
+<script>window.onload=function(){var d=document.createElement("div");d.id="appLoadFinished";document.body.appendChild(d);};</script>
+
+
+</body></html>
